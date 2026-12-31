@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/MadisonMedia/cloudless-biome/main/custom_components/cloudless_biome/brand/icon@2x.png" alt="Biome-Logo: ein Blatt in zwei Grüntönen" width="120">
+
 # Cloudless Biome
 
 Eine Home-Assistant-Integration, die Terrarien, Gewächshäuser und andere Biome nach der Uhr steuert. Statt einzelner Zeitpläne pro Steckdose gibt es einen gemeinsamen Biom-Tag: Er beginnt und endet zu festen Zeiten, und jedes Gerät schaltet mit seinem eigenen Versatz dazu. Lampe 2 geht dann zum Beispiel 15 Minuten nach Lampe 1 an und 15 Minuten vor ihr aus. Für jede Jahreszeit gibt es ein eigenes Profil.
