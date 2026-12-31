@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0b2
+
+After updating, restart Home Assistant. If the old logo still shows, reload the browser or the app once.
+
+### Changed
+
+- **New logo:** one leaf in two shades of green, with rounded tips, to match the other Cloudless integrations.
+
 ## 0.1.0b1
 
 First beta. After installing, restart Home Assistant, add **Cloudless Biome** under Settings → Devices & services and open the **Biome** page in the sidebar. A new biome starts in a dry run and switches nothing until you turn the dry run off.
