@@ -13,11 +13,13 @@ from .const import PANEL_URL, URL_STATIC
 
 FILES = Path(__file__).parent / "frontend"
 PANEL_FILE = "biome-panel.js"
+ICON_FILE = "logo-icon.js"
 
 
 def _versions() -> dict[str, str]:
     """Return a short hash per file, so browsers pick up a new version at once."""
-    return {path.name: hashlib.sha256(path.read_bytes()).hexdigest()[:10] for path in FILES.glob("*.js")}
+    files = [path for path in FILES.iterdir() if path.suffix in (".js", ".svg")]
+    return {path.name: hashlib.sha256(path.read_bytes()).hexdigest()[:10] for path in files}
 
 
 async def async_register_frontend(hass: HomeAssistant) -> None:
@@ -27,6 +29,8 @@ async def async_register_frontend(hass: HomeAssistant) -> None:
     # One version for all modules: the page loads the others with the same query.
     combined = hashlib.sha256("".join(v for _, v in sorted(versions.items())).encode()).hexdigest()[:12]
     panel_url = f"{URL_STATIC}/{PANEL_FILE}?v={combined}"
+    # The logo as an icon for the sidebar, "cloudless:biome".
+    frontend.add_extra_js_url(hass, f"{URL_STATIC}/{ICON_FILE}?v={combined}")
     if PANEL_URL in hass.data.get(frontend.DATA_PANELS, {}):
         return
     await panel_custom.async_register_panel(
@@ -34,7 +38,7 @@ async def async_register_frontend(hass: HomeAssistant) -> None:
         frontend_url_path=PANEL_URL,
         webcomponent_name="biome-panel",
         sidebar_title="Biome",
-        sidebar_icon="mdi:leaf",
+        sidebar_icon="cloudless:biome",
         module_url=panel_url,
         require_admin=False,
     )

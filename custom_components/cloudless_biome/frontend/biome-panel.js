@@ -9,6 +9,8 @@ const { DAY, SNAP, clock, clone, daySpan, dayTimes, guessKind, hours, limitOf, n
 const { INSIGHTS_STYLE, Insights } = insightsModule;
 
 const SETTINGS = "/config/integrations/integration/cloudless_biome";
+const LOGO = new URL(`./logo.svg${version}`, import.meta.url).href;
+const logo = (size) => `<img class="logo" src="${esc(LOGO)}" width="${size}" height="${size}" alt="">`;
 const MENU_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>';
 const DRAG_ICON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
@@ -36,7 +38,7 @@ a { color: var(--bio-accent); }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .menu { border: 0; background: transparent; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; padding: 0; }
 .mark { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 750; letter-spacing: -.01em; }
-.mark ha-icon { color: var(--bio-accent); }
+.logo { display: block; flex: none; }
 .tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--bio-night); border-radius: 10px; }
 .tabs button { border: 0; background: transparent; padding: 5px 12px; border-radius: 8px; color: var(--bio-muted); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
 .tabs button[aria-selected="true"] { background: var(--bio-surface); color: var(--bio-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
@@ -988,7 +990,7 @@ class BiomePanel extends HTMLElement {
       <div class="shell">
         <div class="top">
           <button class="menu" data-act="menu" aria-label="${t("Menu", "Menü")}" ${this._narrow ? "" : "hidden"}>${MENU_ICON}</button>
-          <h1 class="mark">${icon("mdi:leaf", 24)}Biome</h1>
+          <h1 class="mark">${logo(28)}Biome</h1>
           ${biomes}
           <span class="spacer"></span>
           <a class="link" href="${SETTINGS}">${icon("mdi:cog-outline", 18)}${t("Home Assistant settings", "HA-Einstellungen")}</a>
@@ -1046,7 +1048,7 @@ class BiomePanel extends HTMLElement {
   _body() {
     const t = this._t;
     if (!this._biomes.length) {
-      return `<div class="card empty">${icon("mdi:leaf", 40)}
+      return `<div class="card empty">${logo(56)}
         <h2>${t("No biome yet", "Noch kein Biom")}</h2>
         <p>${t("Add Cloudless Biome under Settings → Devices & services, for example for your terrarium.", "Füge Cloudless Biome unter Einstellungen → Geräte & Dienste hinzu, z. B. für dein Terrarium.")}</p>
         <a class="btn primary" href="/config/integrations/dashboard/add?domain=cloudless_biome">${t("Add biome", "Biom hinzufügen")}</a></div>`;

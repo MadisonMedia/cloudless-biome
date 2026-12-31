@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/MadisonMedia/cloudless-biome/main/custom_components/cloudless_biome/brand/icon@2x.png" alt="Biome logo: a leaf in two shades of green" width="120">
+
 # Cloudless Biome
 
 A Home Assistant integration that runs terrariums, greenhouses and other biomes by the clock. Instead of a schedule per outlet there is one biome day: it starts and ends at set times, and each device switches with its own offset. Lamp 2, for example, comes on 15 minutes after lamp 1 and goes off 15 minutes before it. Each season gets its own profile.
